@@ -26,10 +26,10 @@ class AlienInvasion:
         while True:
             # Use helper method to check for keyboard/mouse events
             self._check_events()
-
+            #Update ships position
+            self.ship.update()
             # Use helper method for screen updates
             self._update_screen()
-
             # Use self.clock.tick for 60 FPS
             self.clock.tick(60)
 
