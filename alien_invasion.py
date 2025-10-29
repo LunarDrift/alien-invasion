@@ -2,6 +2,7 @@ import sys
 import pygame
 from settings import Settings
 from ship import Ship
+from bullet import Bullet
 
 class AlienInvasion:
     """Overall class to manage game assets and behavior."""
@@ -20,6 +21,9 @@ class AlienInvasion:
         # Make instance of ship after screen has loaded
         self.ship = Ship(self)
 
+        # Create the group that holds the bullets
+        self.bullets = pygame.sprite.Group()
+
         # Set background color
         self.bg_color = (230, 230, 230)
 
@@ -30,6 +34,8 @@ class AlienInvasion:
             self._check_events()
             #Update ships position
             self.ship.update()
+            # Update bullet position
+            self.bullets.update()
             # Use helper method for screen updates
             self._update_screen()
             # Use self.clock.tick for 60 FPS
