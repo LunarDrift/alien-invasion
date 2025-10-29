@@ -1,5 +1,5 @@
 import sys
-import pygame
+import pygame # pyright: ignore[reportMissingImports]
 from settings import Settings
 from ship import Ship
 
