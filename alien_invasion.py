@@ -32,17 +32,10 @@ class AlienInvasion:
         while True:
             # Use helper method to check for keyboard/mouse events
             self._check_events()
-            #Update ships position
+            # Update ships position
             self.ship.update()
-
             # Update bullet position
-            self.bullets.update()
-            # Get rid of bullets that have disappeared
-            for bullet in self.bullets.copy():  # Can't remove items from a list/Group within a for loop - loop over a copy instead
-                if bullet.rect.bottom <= 0:
-                    self.bullets.remove(bullet)  # Free to modify original list/Group now
-
-
+            self._update_bullets()
             # Use helper method for screen updates
             self._update_screen()
             # Use self.clock.tick for 60 FPS
@@ -81,6 +74,15 @@ class AlienInvasion:
         if len(self.bullets) < self.settings.bullets_allowed:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
+
+    def _update_bullets(self):
+        """Update position of bullets and get rid of old bullets."""
+        # Update bullet position
+        self.bullets.update()
+        # Get rid of bullets that have disappeared
+        for bullet in self.bullets.copy():  # Can't remove items from a list/Group within a for loop - loop over a copy instead
+            if bullet.rect.bottom <= 0:
+                self.bullets.remove(bullet)  # Free to modify original list/Group now
 
     def _update_screen(self):
         """Update images on the screen, and flip to the new screen"""
