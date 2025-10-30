@@ -3,6 +3,7 @@ import pygame
 from settings import Settings
 from ship import Ship
 from bullet import Bullet
+from alien import Alien
 
 class AlienInvasion:
     """Overall class to manage game assets and behavior."""
@@ -23,6 +24,12 @@ class AlienInvasion:
 
         # Create the group that holds the bullets
         self.bullets = pygame.sprite.Group()
+
+        # Create the group that holds aliens
+        self.aliens = pygame.sprite.Group()
+
+        # Create a fleet of aliens
+        self._create_fleet()
 
         # Set background color
         self.bg_color = (230, 230, 230)
@@ -84,12 +91,21 @@ class AlienInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)  # Free to modify original list/Group now
 
+    def _create_fleet(self):
+        """Create a fleet of aliens.
+        Creating one instance of Alien and then 
+        Adding it to the group that will hold the fleet."""
+        # Make an alien
+        alien = Alien(self)
+        self.aliens.add(alien)
+
     def _update_screen(self):
         """Update images on the screen, and flip to the new screen"""
         self.screen.fill(self.settings.bg_color)
         for bullet in self.bullets.sprites():
             bullet.draw_bullet()
         self.ship.blitme()
+        self.aliens.draw(self.screen)
 
         pygame.display.flip()
 
