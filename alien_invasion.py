@@ -42,6 +42,8 @@ class AlienInvasion:
             self.ship.update()
             # Update bullet position
             self._update_bullets()
+            # Update alien position
+            self._update_aliens()
             # Use helper method for screen updates
             self._update_screen()
             # Use self.clock.tick for 60 FPS
@@ -89,6 +91,10 @@ class AlienInvasion:
         for bullet in self.bullets.copy():  # Can't remove items from a list/Group within a for loop - loop over a copy instead
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)  # Free to modify original list/Group now
+
+    def _update_aliens(self):
+        """Update the positions of all aliens in the fleet."""
+        self.aliens.update()
 
     def _create_fleet(self):
         """Create a fleet of aliens.
