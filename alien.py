@@ -23,10 +23,15 @@ class Alien(Sprite):
         # Store the alien's exact horizontal position
         self.x = float(self.rect.x)
 
+    def check_edges(self):
+        """Return True if alien is at edge of screen."""
+        screen_rect = self.screen.get_rect()
+        return (self.rect.right >= screen_rect.right) or (self.rect.left <= 0)
+
     def update(self):
-        """Move the alien to the right."""
-        # Each time update alien's position, move it to the right by amount stored in alien_speed
+        """Move the alien to the right or left."""
+        # Move it by amount stored in alien_speed times fleet_direction (1, -1 controls right/left directional movement)
         # Track the alien's exact position with self.x - can hold float values
-        self.x += self.settings.alien_speed
+        self.x += self.settings.alien_speed * self.settings.fleet_direction
         # Then use the value of self.x to update the alien's rect
         self.rect.x = self.x
