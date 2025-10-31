@@ -102,6 +102,13 @@ class AlienInvasion:
             True            # Value 2
         )
 
+        # Repopulate the fleet
+        # Check if the aliens group is empty. If it is, make a call to _create_fleet()
+        if not self.aliens:
+            # Destroy existing bullets and create new fleet
+            self.bullets.empty()
+            self._create_fleet()
+
     def _update_aliens(self):
         """Check if the fleet is at an edge, then update positions."""
         self._check_fleet_edges()
