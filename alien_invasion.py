@@ -93,7 +93,8 @@ class AlienInvasion:
                 self.bullets.remove(bullet)  # Free to modify original list/Group now
 
     def _update_aliens(self):
-        """Update the positions of all aliens in the fleet."""
+        """Check if the fleet is at an edge, then update positions."""
+        self._check_fleet_edges()
         self.aliens.update()
 
     def _create_fleet(self):
