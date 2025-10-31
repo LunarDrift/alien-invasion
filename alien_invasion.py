@@ -94,11 +94,12 @@ class AlienInvasion:
 
         # Check for any bullets that have hit aliens
         # If so, get rid of the bullet and alien
+        # groupcollide() adds a key/value pair to the dictionary it returns
         collisions = pygame.sprite.groupcollide(
-            self.bullets,
-            self.aliens,
-            True,
-            True
+            self.bullets,   # Key 1
+            self.aliens,    # Key 2
+            True,           # Value 1  - Controls whether it gets deleted upon collision. Set to False for super-bullet that penetrates everything
+            True            # Value 2
         )
 
     def _update_aliens(self):
