@@ -1,37 +1,42 @@
 import sys
+from time import sleep
+
 import pygame
+
 from settings import Settings
+from game_stats import GameStats
 from ship import Ship
 from bullet import Bullet
 from alien import Alien
+
 
 class AlienInvasion:
     """Overall class to manage game assets and behavior."""
 
     def __init__(self):
         """Initialize game and create game resources."""
+
         pygame.init()
         self.clock = pygame.time.Clock()
         self.settings = Settings()
-
         self.screen = pygame.display.set_mode(
         (self.settings.screen_width, self.settings.screen_height,))
         pygame.display.set_caption("Alien Invasion")
 
+        # Create an instance to store game statistics
+        self.stats = GameStats(self)
+
         # Make instance of ship after screen has loaded
         self.ship = Ship(self)
-
         # Create the group that holds the bullets
         self.bullets = pygame.sprite.Group()
-
         # Create the group that holds aliens
         self.aliens = pygame.sprite.Group()
-
         # Create a fleet of aliens
         self._create_fleet()
-
         # Set background color
         self.bg_color = (230, 230, 230)
+
 
     def run_game(self):
         """Start the main loop for the game"""
@@ -48,6 +53,7 @@ class AlienInvasion:
             self._update_screen()
             # Use self.clock.tick for 60 FPS
             self.clock.tick(60)
+
 
     def _check_events(self):
         for event in pygame.event.get():
@@ -77,11 +83,13 @@ class AlienInvasion:
         elif event.key == pygame.K_LEFT:
             self.ship.moving_left = False
             
+
     def _fire_bullet(self):
         """Create a new bullet and add it to the bullets group."""
         if len(self.bullets) < self.settings.bullets_allowed:
             new_bullet = Bullet(self)
             self.bullets.add(new_bullet)
+
 
     def _update_bullets(self):
         """Update position of bullets and get rid of old bullets."""
@@ -93,6 +101,7 @@ class AlienInvasion:
                 self.bullets.remove(bullet)  # Free to modify original list/Group now
 
         self._check_bullet_collisions()
+
 
     def _check_bullet_collisions(self):
         """Respond to bullet-alien collisions."""
@@ -113,6 +122,7 @@ class AlienInvasion:
             self.bullets.empty()
             self._create_fleet()
 
+
     def _update_aliens(self):
         """Check if the fleet is at an edge, then update positions."""
         self._check_fleet_edges()
@@ -123,6 +133,7 @@ class AlienInvasion:
         # If it finds an alien that collides with ship, returns that Alien and the if block executes
         if pygame.sprite.spritecollideany(self.ship, self.aliens):
             print("Ship hit!!!")
+
 
     def _create_fleet(self):
         """Create a fleet of aliens.
@@ -147,6 +158,7 @@ class AlienInvasion:
             current_x = alien_width
             current_y += 2 * alien_height
 
+
     def _create_alien(self, x_position, y_position):
         """Create an alien and place it in the row."""
         new_alien = Alien(self)
@@ -154,6 +166,7 @@ class AlienInvasion:
         new_alien.rect.x = x_position
         new_alien.rect.y = y_position
         self.aliens.add(new_alien)
+
 
     def _check_fleet_edges(self):
         """Respond appropriately if any aliens have reached an edge."""
@@ -164,11 +177,13 @@ class AlienInvasion:
                 self._change_fleet_direction()
                 break
 
+
     def _change_fleet_direction(self):
         """Drop the entire fleet and change the fleet's direction."""
         for alien in self.aliens.sprites():
             alien.rect.y += self.settings.fleet_drop_speed
         self.settings.fleet_direction *= -1
+
 
     def _update_screen(self):
         """Update images on the screen, and flip to the new screen"""
