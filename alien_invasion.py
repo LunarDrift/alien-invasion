@@ -118,6 +118,12 @@ class AlienInvasion:
         self._check_fleet_edges()
         self.aliens.update()
 
+        # Look for alien-ship collisions
+        # spritecollideany() returns None if no collisions occur and the if block won't execute
+        # If it finds an alien that collides with ship, returns that Alien and the if block executes
+        if pygame.sprite.spritecollideany(self.ship, self.aliens):
+            print("Ship hit!!!")
+
     def _create_fleet(self):
         """Create a fleet of aliens.
         Creating one instance of Alien and then 
