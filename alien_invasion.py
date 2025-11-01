@@ -152,9 +152,10 @@ class AlienInvasion:
         # Repopulate the fleet
         # Check if the aliens group is empty. If it is, make a call to _create_fleet()
         if not self.aliens:
-            # Destroy existing bullets and create new fleet
+            # Destroy existing bullets, create new fleet, speed up game
             self.bullets.empty()
             self._create_fleet()
+            self.settings.increase_speed()
 
 
     def _update_aliens(self):
