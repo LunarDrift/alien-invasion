@@ -164,6 +164,7 @@ class AlienInvasion:
                 # Make sure to award points for each alien hit. Each value is a list of aliens hit by a bullet, so multiply by the number of aliens
                 self.stats.score += self.settings.alien_points * len(aliens)
             self.sb.prep_score()
+            self.sb.check_high_score()
 
         # Repopulate the fleet
         # Check if the aliens group is empty. If it is, make a call to _create_fleet()
