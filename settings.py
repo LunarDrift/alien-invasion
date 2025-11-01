@@ -34,6 +34,9 @@ class Settings:
         # fleet_direction of 1 represents right; -1 represents left
         self.fleet_direction = 1
 
+        # Scoring settings
+        # We'll increase alien point value as game progresses. Put it in dynamic settings to make sure it resets on new game
+        self.alien_points = 50
     
     def increase_speed(self):
         """Increase speed settings."""
