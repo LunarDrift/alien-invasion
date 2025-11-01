@@ -37,8 +37,8 @@ class AlienInvasion:
         # Set background color
         self.bg_color = (230, 230, 230)
 
-        # Start Alien Invasion in an active state
-        self.game_active = True
+        # Start Alien Invasion in an inactive state
+        self.game_active = False
 
 
     def run_game(self):
@@ -54,7 +54,7 @@ class AlienInvasion:
                 self._update_bullets()
                 # Update alien position
                 self._update_aliens()
-                
+
             # Use helper method for screen updates
             self._update_screen()
             # Use self.clock.tick for 60 FPS
