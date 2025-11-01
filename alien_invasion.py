@@ -92,6 +92,10 @@ class AlienInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)  # Free to modify original list/Group now
 
+        self._check_bullet_collisions()
+
+    def _check_bullet_collisions(self):
+        """Respond to bullet-alien collisions."""
         # Check for any bullets that have hit aliens
         # If so, get rid of the bullet and alien
         # groupcollide() adds a key/value pair to the dictionary it returns
