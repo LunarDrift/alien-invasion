@@ -91,6 +91,7 @@ class AlienInvasion:
             
             # Reset the game statistics
             self.stats.reset_stats()
+            self.sb.prep_score()
             self.game_active = True
 
             # Get rid of any remaining bullets and aliens
@@ -154,10 +155,14 @@ class AlienInvasion:
             True,           # Value 1  - Controls whether it gets deleted upon collision. Set to False for super-bullet that penetrates everything
             True            # Value 2
         )
-
+        # ^^^ Any bullet that collides with an alien becomes a key in the collisions dictionary.
+        # The value associated with each bullet is a list of aliens it has collided with
         # Update score when alien shot down
         if collisions:
-            self.stats.score += self.settings.alien_points
+            # Loop through values (list of aliens a bullet has hit) in collisions dictionary
+            for aliens in collisions.values():
+                # Make sure to award points for each alien hit. Each value is a list of aliens hit by a bullet, so multiply by the number of aliens
+                self.stats.score += self.settings.alien_points * len(aliens)
             self.sb.prep_score()
 
         # Repopulate the fleet
