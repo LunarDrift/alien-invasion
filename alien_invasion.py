@@ -140,10 +140,10 @@ class AlienInvasion:
             if bullet.rect.bottom <= 0:
                 self.bullets.remove(bullet)  # Free to modify original list/Group now
 
-        self._check_bullet_collisions()
+        self._check_bullet_alien_collisions()
 
 
-    def _check_bullet_collisions(self):
+    def _check_bullet_alien_collisions(self):
         """Respond to bullet-alien collisions."""
         # Check for any bullets that have hit aliens
         # If so, get rid of the bullet and alien
@@ -154,6 +154,11 @@ class AlienInvasion:
             True,           # Value 1  - Controls whether it gets deleted upon collision. Set to False for super-bullet that penetrates everything
             True            # Value 2
         )
+
+        # Update score when alien shot down
+        if collisions:
+            self.stats.score += self.settings.alien_points
+            self.sb.prep_score()
 
         # Repopulate the fleet
         # Check if the aliens group is empty. If it is, make a call to _create_fleet()
