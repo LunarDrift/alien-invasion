@@ -6,6 +6,10 @@ class GameStats:
         self.settings = ai_game.settings
         self.reset_stats()
 
+        # Prepare the initial score images
+        self.prep_score()
+        self.prep_high_score()
+
     
     def reset_stats(self):
         """Initialize statistics that can chahnge during the game."""
