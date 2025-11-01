@@ -83,6 +83,9 @@ class AlienInvasion:
         button_clicked = self.play_button.rect.collidepoint(mouse_pos)   # button_clicked stores a True/False value
         # Game will restart ONLY if Play is clicked and game is not currently active
         if button_clicked and not self.game_active:
+            # Reset the game settings
+            self.settings.initialize_dynamic_settings()
+            
             # Reset the game statistics
             self.stats.reset_stats()
             self.game_active = True
