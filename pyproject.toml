@@ -1,7 +1,7 @@
 [project]
 name = "alien-invasion"
 version = "0.1.0"
-description = "Add your description here"
+description = "Alien Invasion project from 'Python Crash Course' by Eric Matthes"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
